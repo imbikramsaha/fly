@@ -7,7 +7,7 @@ function saveSent(){localStorage.setItem(SK,JSON.stringify(SENT));}
 function mark(u,k,v){const s=SENT[u]||{};if(v)s[k]=new Date().toISOString().slice(0,10);else delete s[k];if(Object.keys(s).length)SENT[u]=s;else delete SENT[u];saveSent();render();}
 function exportSent(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(SENT,null,1)],{type:"application/json"}));a.download="outreach-progress.json";a.click();}
 function importSent(f){f.text().then(t=>{SENT=Object.assign(SENT,JSON.parse(t));saveSent();render();});}const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const bt=document.getElementById("bt");
+let bt;
 function render(){const q=document.getElementById("q").value.toLowerCase();
 let rows=DATA.filter(d=>(!sel||(sel=="MATCH"?d.match:d.batch==sel))&&(!q||[d.name,d.one_liner,d.desc,...d.founders.map(f=>f.name)].join(" ").toLowerCase().includes(q)));
 if(sel=="MATCH"){rows=rows.filter(d=>!tier||d.tier==tier).sort((a,b)=>a.rank-b.rank);
@@ -34,7 +34,7 @@ document.getElementById("list").innerHTML=rows.map(d=>`<div class="row${SENT[d.u
 function cp(b,t){navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=o,1200)})}
 
 
-window.startDirectory=function(d){DATA=d;
+window.startDirectory=function(d){DATA=d;bt=document.getElementById("bt");
 ["All",...BATCHES,"MATCH"].forEach(b=>{const n=b=="All"?DATA.length:b=="MATCH"?DATA.filter(d=>d.match).length:DATA.filter(d=>d.batch==b).length;const e=document.createElement("button");e.textContent=b=="MATCH"?`★ Matched for you (${n})`:`${b} (${n})`;if(b=="MATCH")e.className="mb";e.onclick=()=>{sel=b=="All"?null:b;render()};e.dataset.b=b;bt.appendChild(e)});
 document.getElementById("q").oninput=render;render();
 };
