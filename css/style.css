@@ -69,3 +69,5 @@ main{padding:20px 32px 60px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #lockbtn{margin-left:auto;font-size:13px}
 [hidden]{display:none!important}
+
+.gm{font-size:12px;font-weight:600;color:#fff;background:#c5221f;border-radius:10px;padding:2px 10px;text-decoration:none}.gm:hover{background:#a50e0e}
