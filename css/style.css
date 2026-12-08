@@ -71,3 +71,5 @@ main{padding:20px 32px 60px}
 [hidden]{display:none!important}
 
 .gm{font-size:12px;font-weight:600;color:#fff;background:#c5221f;border-radius:10px;padding:2px 10px;text-decoration:none}.gm:hover{background:#a50e0e}
+.syncst{font-weight:600}.syncst.ok{color:#137333}.syncst.busy{color:#6b6b6b}.syncst.err{color:#b06000}.syncst.off{color:#c5221f}
+#syncsetup{font-weight:600}

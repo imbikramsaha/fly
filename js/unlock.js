@@ -1,4 +1,5 @@
 import { deriveKey, decrypt } from './vault.js'
+import { startSync } from './sync.js?v=1796710794'
 
 const IDLE_LOCK_MINUTES = 15
 const form = document.getElementById('lock-form')
@@ -22,6 +23,7 @@ form.addEventListener('submit', async e => {
     document.getElementById('screen-lock').hidden = true
     document.getElementById('screen-main').hidden = false
     window.startDirectory(data)
+    startSync(key)
     startIdleLock()
   } catch (x) {
     err.textContent = x.message === 'pass' ? 'Wrong passphrase.' : 'Could not load the vault. Try again.'

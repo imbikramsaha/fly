@@ -4,9 +4,11 @@ const BATCHES=["Summer 2027","Winter 2027","Fall 2026","Summer 2026","Spring 202
 let sel=null,tier=null,sf=null;
 const SK="ycOutreachSent";let SENT=JSON.parse(localStorage.getItem(SK)||"{}");
 function saveSent(){localStorage.setItem(SK,JSON.stringify(SENT));}
-function mark(u,k,v){const s=SENT[u]||{};if(v)s[k]=new Date().toISOString().slice(0,10);else delete s[k];if(Object.keys(s).length)SENT[u]=s;else delete SENT[u];saveSent();render();}
+function mark(u,k,v){const s=SENT[u]||{};if(v)s[k]=new Date().toISOString().slice(0,10);else delete s[k];if(Object.keys(s).length)SENT[u]=s;else delete SENT[u];saveSent();render();if(window.onSentChange)window.onSentChange(u,k,s[k]||null);}
+window.getSent=()=>JSON.parse(JSON.stringify(SENT));
+window.setSent=st=>{SENT=st;saveSent();if(DATA.length)render();};
 function exportSent(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(SENT,null,1)],{type:"application/json"}));a.download="outreach-progress.json";a.click();}
-function importSent(f){f.text().then(t=>{SENT=Object.assign(SENT,JSON.parse(t));saveSent();render();});}const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function importSent(f){f.text().then(t=>{const inc=JSON.parse(t);for(const[u,o]of Object.entries(inc)){SENT[u]=Object.assign(SENT[u]||{},o);if(window.onSentChange)for(const[k,v]of Object.entries(o))window.onSentChange(u,k,v);}saveSent();render();});}const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let bt;
 function render(){const q=document.getElementById("q").value.toLowerCase();
 let rows=DATA.filter(d=>(!sel||(sel=="MATCH"?d.match:d.batch==sel))&&(!q||[d.name,d.one_liner,d.desc,...d.founders.map(f=>f.name)].join(" ").toLowerCase().includes(q)));
