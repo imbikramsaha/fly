@@ -74,3 +74,29 @@ main{padding:20px 32px 60px}
 .syncst{font-weight:600}.syncst.ok{color:#137333}.syncst.busy{color:#6b6b6b}.syncst.err{color:#b06000}.syncst.off{color:#c5221f}
 #syncsetup{font-weight:600}
 .fn{margin:4px 0 10px 0;padding:8px 10px;background:#f6f8fc;border-left:3px solid #0a66c2;border-radius:6px;font-size:13px;line-height:1.45}.fn .yb{color:#555;margin-bottom:4px}.fn .nt{color:#111}
+
+/* responsive fixes */
+html,body{max-width:100%;overflow-x:hidden}
+.row{grid-template-columns:250px minmax(0,1fr)}
+.l,.r,.fn,.dr,.d{min-width:0}
+.fn,.db,.d p,.desc,.why,.mi,.ds,.ce{overflow-wrap:anywhere;word-break:break-word}
+.db{max-width:100%}
+@media(max-width:800px){
+ header{padding:12px 14px}main{padding:12px 10px 50px}
+ h1{font-size:19px}
+ #q{width:100%}
+ .row{grid-template-columns:minmax(0,1fr)}
+ .l{border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}
+ .r{padding:12px 14px}
+ #bt{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
+ #bt::-webkit-scrollbar{display:none}
+ #bt button{flex:none}
+ .mi{padding:10px 12px;font-size:13px}
+ #tiers,#sfb{display:flex;flex-wrap:wrap;gap:6px}
+ .sent{flex-direction:row;flex-wrap:wrap;gap:6px 16px}.sent small{margin-left:4px}
+ .fn{padding:8px}
+ .dl{gap:6px}
+ .db{font-size:13px;padding:8px}
+ button{font-size:13px}
+ h1 span{white-space:nowrap}
+}

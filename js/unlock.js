@@ -1,5 +1,5 @@
 import { deriveKey, decrypt } from './vault.js'
-import { startSync } from './sync.js?v=1797748193'
+import { startSync } from './sync.js?v=1797751818'
 
 const IDLE_LOCK_MINUTES = 15
 const form = document.getElementById('lock-form')
