@@ -8,9 +8,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
   <title>fly</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=1797751818">
-  <script src="js/directory.js?v=1797751818"></script>
-  <script type="module" src="js/unlock.js?v=1797751818"></script>
+  <link rel="stylesheet" href="css/style.css?v=1798288434">
+  <script src="js/directory.js?v=1798288434"></script>
+  <script type="module" src="js/unlock.js?v=1798288434"></script>
 </head>
 <body>
   <main id="screen-lock" class="gate">
@@ -30,7 +30,7 @@
 <main><div id="mi" class="mi"><b>Your outreach list: <span id="mtot"></span> companies.</b> Strong and Good are direct fits for your AI agents, LLM/MCP, integration and data-migration work. Possible are AI- or data-heavy companies likely to hire AI/ML engineers or data scientists. Best fit first; "Hiring" means the company has open roles on YC. Matching is keyword-based plus manual review, so treat it as a shortlist.
 <div id="tiers" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button data-t="" onclick="tier=null;render()">All tiers (<span class="tc" data-t=""></span>)</button><button data-t="Strong" onclick="tier='Strong';render()">Strong (<span class="tc" data-t="Strong"></span>)</button><button data-t="Good" onclick="tier='Good';render()">Good (<span class="tc" data-t="Good"></span>)</button><button data-t="Possible" onclick="tier='Possible';render()">Possible (<span class="tc" data-t="Possible"></span>)</button></div>
 <div id="sfb" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:13px;color:#6b6b6b">Status:</span><button data-s="" onclick="sf=null;render()">Any</button><button data-s="todo" onclick="sf='todo';render()">Not contacted</button><button data-s="noemail" onclick="sf='noemail';render()">Email not sent yet</button><button data-s="noli" onclick="sf='noli';render()">LinkedIn not sent yet</button><button data-s="email" onclick="sf='email';render()">Email sent</button><button data-s="li" onclick="sf='li';render()">LinkedIn sent</button></div>
-<div id="prog" style="margin-top:10px;font-size:14px"></div>
+<div id="prog" style="margin-top:10px;font-size:14px"></div><button class="mb" style="margin-top:8px" onclick="qShow()">▶ Start LinkedIn send queue</button><div id="qp"></div>
 <div style="margin-top:6px;font-size:12px;color:#6b6b6b"><span id="syncst" class="syncst">Sync: waiting for unlock</span> <button id="syncsetup" type="button" hidden>Turn on sync</button> · <button onclick="exportSent()">Download backup</button> <label style="cursor:pointer;text-decoration:underline">Restore backup<input type="file" accept=".json" style="display:none" onchange="importSent(this.files[0])"></label></div>
 </div><div id="list"></div></main>
 

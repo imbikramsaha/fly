@@ -100,3 +100,9 @@ html,body{max-width:100%;overflow-x:hidden}
  button{font-size:13px}
  h1 span{white-space:nowrap}
 }
+
+/* linkedin queue */
+#qp{display:none;position:sticky;top:0;z-index:20;margin-top:10px;padding:12px 14px;border:2px solid #0a66c2;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#qp .qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#qp .qh span{color:#555;font-size:13px}#qp .qh button{margin-left:auto}
+#qp .qc{margin:8px 0 4px}#qp .qm{width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfdcea;resize:vertical;background:#f4f8fc;border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#qp .qb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}#qp .qw{color:#b42318;font-weight:600;margin:6px 0}#qp small{color:#666}

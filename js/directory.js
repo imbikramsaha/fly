@@ -36,7 +36,26 @@ document.getElementById("list").innerHTML=rows.map(d=>`<div class="row${SENT[d.u
 function gmail(d){return "https://mail.google.com/mail/?view=cm&fs=1&authuser=imbikramsaha%40gmail.com&to="+encodeURIComponent(d.draft.to_email)+"&su="+encodeURIComponent(d.draft.subject)+"&body="+encodeURIComponent(d.draft.body)}
 function cpN(b,u,i){cp(b,DATA.find(x=>x.url==u).founders[i].note)}
 function cp(b,t){navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=o,1200)})}
-
+// LinkedIn send queue: one founder at a time, copy + open profile, you send manually.
+const QCAP=20;let QSKIP=new Set(),QCUR=null;
+const today=()=>new Date().toISOString().slice(0,10);
+function qToday(){let n=0;for(const s of Object.values(SENT))for(const[k,v]of Object.entries(s))if(/^l\d+$/.test(k)&&v==today())n++;return n}
+function qList(){const out=[];DATA.filter(d=>d.match&&(sel!="BEST"||d.tier=="Strong")&&(sel=="BEST"||!tier||d.tier==tier)).sort((a,b)=>a.rank-b.rank).forEach(d=>{const s=SENT[d.url]||{};if(s.li)return;d.founders.forEach((f,fi)=>{if(f.note&&f.linkedin&&!s["l"+fi]&&!QSKIP.has(d.url+"#"+fi))out.push({d,f,fi})})});return out}
+function qUrl(f){return /^https?:/.test(f.linkedin)?f.linkedin:"https://"+f.linkedin}
+function qShow(){const L=qList(),n=qToday(),el=document.getElementById("qp");el.style.display="block";QCUR=L[0]||null;
+ if(!QCUR){el.innerHTML=`<b>LinkedIn queue</b> <button onclick="qClose()">Close</button><p>Nothing left to send in this view. Sent today: ${n}.</p>`;return}
+ const {d,f}=QCUR,over=n>=QCAP;
+ el.innerHTML=`<div class="qh"><b>LinkedIn queue</b> <span>${L.length} left · sent today <b>${n}/${QCAP}</b></span> <button onclick="qClose()">Close</button></div>
+ ${over?`<p class="qw">You've hit ${QCAP} today. Stopping here keeps your account safe. Pick it up tomorrow.</p>`:""}
+ <div class="qc"><b>${esc(f.name)}</b> · ${esc(d.name)} <span class="mt ${d.tier.toLowerCase()}">${d.tier}</span></div>
+ <textarea id="qt" class="qm" rows="4" oninput="document.getElementById('qn').textContent=this.value.length+'/300'">${esc(f.note)}</textarea><small id="qn">${f.note.length}/300</small>
+ <div class="qb"><button class="mb" ${over?"disabled":""} onclick="qGo(this)">1. Copy message &amp; open LinkedIn ↗</button>
+ <button onclick="qDone()">2. Sent ✓ next</button> <button onclick="qSkip()">Skip</button></div>
+ <small>On LinkedIn: Connect → Add a note → paste → Send. Then come back and click "Sent".</small>`}
+function qGo(b){navigator.clipboard.writeText(document.getElementById("qt").value).then(()=>{b.textContent="Copied ✓ (profile opened)"});window.open(qUrl(QCUR.f),"_blank","noopener")}
+function qDone(){const {d,fi}=QCUR;mark(d.url,"l"+fi,true);const s=SENT[d.url]||{};if(d.founders.every((f,i)=>!(f.note&&f.linkedin)||s["l"+i]))mark(d.url,"li",true);qShow()}
+function qSkip(){QSKIP.add(QCUR.d.url+"#"+QCUR.fi);qShow()}
+function qClose(){document.getElementById("qp").style.display="none"}
 
 window.startDirectory=function(d){DATA=d;bt=document.getElementById("bt");
 ["All",...BATCHES,"MATCH","BEST"].forEach(b=>{const n=b=="All"?DATA.length:b=="MATCH"?DATA.filter(d=>d.match).length:b=="BEST"?DATA.filter(d=>d.match&&d.tier=="Strong").length:DATA.filter(d=>d.batch==b).length;const e=document.createElement("button");e.textContent=b=="MATCH"?`★ Matched for you (${n})`:b=="BEST"?`🏆 Best matches (${n})`:`${b} (${n})`;if(b=="MATCH"||b=="BEST")e.className="mb";e.onclick=()=>{sel=b=="All"?null:b;render()};e.dataset.b=b;bt.appendChild(e)});
